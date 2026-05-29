@@ -81,7 +81,7 @@ def generate(culture: str, gender: str = "neutral") -> dict:
     if gender == "masculine" and culture in MASC_SUFFIX:
         suf = MASC_SUFFIX[culture]
         if not first.endswith(suf):
-            # trim back to last vowel boundary then append suffix
+            # trim trailing letters then append suffix
             stem = first.rstrip("aeioubjrlfmn")
             first = (stem if len(stem) >= 2 else first[:4]) + suf
     elif gender == "feminine" and culture in FEM_SUFFIX:
